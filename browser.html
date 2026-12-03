@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMAX - Browse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="browse-page">
+    <header>
+        <h1>CINEMAX</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browser.html">Browse</a>
+            <a href="movie.html">My List</a>
+            <a href="about.html">About</a>
+            <a href="about.html#signup">Sign Up</a>
+        </nav>
+    </header>
+    <main class="content">
+        <h2>Browse Movies</h2>
+        <p>Search for a movie or choose a genre.</p>
+        <input type="text" id="search" placeholder="Search movies..." onkeyup="showMovies()">
+        <select id="genre" onchange="showMovies()">
+            <option value="All">All Genres</option>
+            <option>Action</option>
+            <option>Drama</option>
+            <option>Sci-Fi</option>
+            <option>Romance</option>
+            <option>Adventure</option>
+        </select>
+        <div class="cards" id="movieCards"></div>
+    </main>
+    <footer>CINEMAX &copy; 2026</footer>
+    <script>
+        let movies = [
+            { id: 1, title: "The Last Mission", genre: "Action", year: 2025, description: "A soldier goes on a dangerous mission.", poster: "https://i.ytimg.com/vi/FeHqPje7kfo/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=FeHqPje7kfo" },
+            { id: 2, title: "Extraction", genre: "Action", year: 2023, description: "A rescue mission full of danger.", poster: "https://i.ytimg.com/vi/L6P3nI6VnlY/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=L6P3nI6VnlY" },
+            { id: 3, title: "The Equalizer", genre: "Action", year: 2024, description: "A former agent fights for justice.", poster: "https://i.ytimg.com/vi/VjctHUEmutw/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=VjctHUEmutw" },
+            { id: 4, title: "John Wick", genre: "Action", year: 2023, description: "A skilled fighter faces his enemies.", poster: "https://i.ytimg.com/vi/2AUmvWm5ZDQ/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=2AUmvWm5ZDQ" },
+            { id: 5, title: "Interstellar", genre: "Sci-Fi", year: 2014, description: "A journey through space and time.", poster: "https://i.ytimg.com/vi/zSWdZVtXT7E/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=zSWdZVtXT7E" },
+            { id: 6, title: "The Martian", genre: "Sci-Fi", year: 2015, description: "An astronaut tries to survive on Mars.", poster: "https://i.ytimg.com/vi/ej3ioOneTy8/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=ej3ioOneTy8" },
+            { id: 7, title: "Titanic", genre: "Romance", year: 1997, description: "A love story on a famous ship.", poster: "https://i.ytimg.com/vi/kVrqfYjkTdQ/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=kVrqfYjkTdQ" },
+            { id: 8, title: "The Notebook", genre: "Romance", year: 2004, description: "Two people remember their love.", poster: "https://i.ytimg.com/vi/BjJcVOgE9ag/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=BjJcVOgE9ag" },
+            { id: 9, title: "The Shawshank Redemption", genre: "Drama", year: 1994, description: "A story about hope and friendship.", poster: "https://i.ytimg.com/vi/PLl99DlL6b4/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=PLl99DlL6b4" },
+            { id: 10, title: "The Pursuit of Happyness", genre: "Drama", year: 2006, description: "A father works hard for a better life.", poster: "https://i.ytimg.com/vi/DMOBlEcRuw8/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=DMOBlEcRuw8" },
+            { id: 11, title: "Jumanji", genre: "Adventure", year: 2017, description: "A game takes players on an adventure.", poster: "https://i.ytimg.com/vi/eTjDsENDZ6s/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=eTjDsENDZ6s" },
+            { id: 12, title: "Jurassic World", genre: "Adventure", year: 2015, description: "Dinosaurs return to a theme park.", poster: "https://i.ytimg.com/vi/RFinNxS5KN4/hqdefault.jpg", youtube: "https://www.youtube.com/watch?v=RFinNxS5KN4" }
+        ];
+
+        function showMovies() {
+            let search = document.getElementById("search").value.toLowerCase();
+            let genre = document.getElementById("genre").value;
+            let area = document.getElementById("movieCards");
+            area.innerHTML = "";
+            for (let i = 0; i < movies.length; i++) {
+                if (movies[i].title.toLowerCase().includes(search) && (genre === "All" || movies[i].genre === genre)) {
+                    area.innerHTML += `<div class="card"><a href="${movies[i].youtube}" target="_blank"><img src="${movies[i].poster}" alt="${movies[i].title} poster"></a><a href="${movies[i].youtube}" target="_blank"><h3>${movies[i].title}</h3></a><p>${movies[i].genre} | ${movies[i].year}</p><p>${movies[i].description}</p><a href="${movies[i].youtube}" target="_blank"><button>Watch on YouTube</button></a><button onclick="saveMovie(${movies[i].id})">Add to My List</button></div>`;
+                }
+            }
+            if (area.innerHTML === "") {
+                area.innerHTML = "<p>No movies found.</p>";
+            }
+        }
+
+        function saveMovie(id) {
+            let saved = JSON.parse(localStorage.getItem("cinemaxList")) || [];
+            if (!saved.includes(id)) {
+                saved.push(id);
+                localStorage.setItem("cinemaxList", JSON.stringify(saved));
+                alert("Movie added to My List!");
+            } else {
+                alert("This movie is already saved.");
+            }
+        }
+
+        showMovies();
+    </script>
+</body>
+</html>

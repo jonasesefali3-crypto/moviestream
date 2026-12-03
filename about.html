@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMAX - About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="about-page">
+    <header>
+        <h1>CINEMAX</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browser.html">Browse</a>
+            <a href="movie.html">My List</a>
+            <a href="about.html">About</a>
+            <a href="about.html#signup">Sign Up</a>
+        </nav>
+    </header>
+    <main class="content">
+        <h2>About CINEMAX</h2>
+        <div class="box">
+            <p>CINEMAX is a sample movie website created for learning and entertainment. It helps visitors browse movies, search by title, choose a genre and save movies to their own list.</p>
+        </div>
+        <h2>Help and Frequently Asked Questions</h2>
+        <div class="box">
+            <h3>How do I find a movie?</h3>
+            <p>Open the Browse page and type a movie name in the search box or choose a genre.</p>
+            <h3>How do I save a movie?</h3>
+            <p>Click the Add to My List button on a movie. Open My List to see or remove saved movies.</p>
+            <h3>Are accounts real?</h3>
+            <p>No. This is a demonstration website. Do not enter real passwords or private information.</p>
+        </div>
+        <div class="box" id="signup">
+            <h2>Create an Account</h2>
+            <p>This is only a demonstration form. Do not use a real password.</p>
+            <form onsubmit="signUp(event)">
+                <label for="signupName">Full Name</label>
+                <input id="signupName" type="text" required>
+                <label for="signupEmail">Email Address</label>
+                <input id="signupEmail" type="email" required>
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" minlength="6" required>
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" type="password" minlength="6" required>
+                <button type="submit">Sign Up</button>
+                <p id="signupReply"></p>
+            </form>
+        </div>
+        <div class="box">
+            <h2>Contact Us</h2>
+            <form onsubmit="sendMessage(event)">
+                <label for="name">Your Name</label>
+                <input id="name" type="text" required>
+                <label for="email">Email Address</label>
+                <input id="email" type="email" required>
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+                <p id="reply"></p>
+            </form>
+        </div>
+    </main>
+    <footer>CINEMAX &copy; 2026 | Enjoy your entertainment.</footer>
+    <script>
+        function signUp(event) {
+            event.preventDefault();
+            let password = document.getElementById("signupPassword").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            if (password != confirmPassword) {
+                document.getElementById("signupReply").innerHTML = "Passwords do not match.";
+            } else {
+                document.getElementById("signupReply").innerHTML = "Thank you for signing up. This is a demo account only.";
+            }
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            let name = document.getElementById("name").value;
+            document.getElementById("reply").innerHTML = "Thank you, " + name + ". Your message has been received for this demo.";
+        }
+    </script>
+</body>
+</html>

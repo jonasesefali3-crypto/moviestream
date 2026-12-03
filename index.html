@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMAX - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+    <header>
+        <h1>CINEMAX</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browser.html">Browse</a>
+            <a href="movie.html">My List</a>
+            <a href="about.html">About</a>
+            <a href="about.html#signup">Sign Up</a>
+        </nav>
+    </header>
+    <main>
+        <section class="welcome">
+            <h2>WELCOME TO CINEMAX</h2>
+            <p>Enjoy movies, action, adventure and entertainment in one place. Find something interesting to watch today.</p>
+            <a class="button" href="browser.html">Explore Movies</a>
+            <button onclick="theme()">theme</button>
+            <button id="darkb" onclick="dark()" style="display: ;">dark</button>
+            <button id="lightb" onclick="light()" style="display: ;">light</button>
+        </section>
+        <section class="section">
+            <h2>Featured Movies</h2>
+            <div class="cards">
+                <div class="card">
+                    <img src="https://placehold.co/400x550/242936/ffffff?text=The+Last+Mission" alt="The Last Mission poster">
+                    <h3>The Last Mission</h3>
+                    <p>Action | 2025</p>
+                </div>
+                <div class="card">
+                    <img src="https://placehold.co/400x550/47352b/ffffff?text=Extraction" alt="Extraction poster">
+                    <h3>Extraction</h3>
+                    <p>Action | 2023</p>
+                </div>
+                <div class="card">
+                    <img src="https://placehold.co/400x550/202d3d/ffffff?text=Interstellar" alt="Interstellar poster">
+                    <h3>Interstellar</h3>
+                    <p>Sci-Fi | 2014</p>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <h2>Watch Now</h2>
+            <div class="cards">
+                <div class="card">
+                    <a href="https://www.youtube.com/watch?v=FeHqPje7kfo" target="_blank">
+                        <img src="https://i.ytimg.com/vi/FeHqPje7kfo/hqdefault.jpg" alt="The Last Mission poster">
+                    </a>
+                    <h3>The Last Mission</h3>
+                    <p>Action | 2025</p>
+                    <a class="button" href="https://www.youtube.com/watch?v=FeHqPje7kfo" target="_blank">Watch on YouTube</a>
+                </div>
+                <div class="card">
+                    <a href="https://www.youtube.com/watch?v=xPrH2ukN0gg" target="_blank">
+                        <img src="https://i.ytimg.com/vi/xPrH2ukN0gg/hqdefault.jpg" alt="Extraction poster">
+                    </a>
+                    <h3>Extraction</h3>
+                    <p>Action | 2023</p>
+                    <a class="button" href="https://www.youtube.com/watch?v=xPrH2ukN0gg" target="_blank">Watch on YouTube</a>
+                </div>
+                <div class="card">
+                    <a href="https://www.youtube.com/watch?v=3NtQky7LBFc" target="_blank">
+                        <img src="https://i.ytimg.com/vi/3NtQky7LBFc/hqdefault.jpg" alt="The Pirates of the Caribbean poster">
+                    </a>
+                    <h3>The Pirates of the Caribbean : The Curse of the Black Pearl ( full movie )</h3>
+                    <p>Adventure</p>
+                    <a class="button" href="https://www.youtube.com/watch?v=3NtQky7LBFc" target="_blank">Watch on YouTube</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        let body = document.getElementsByTagName('body');
+        let light = document.getElementById('lightb');
+        let dark = document.getElementById('darkb');
+        let theme = document.getElementById('theme');
+
+        function theme() {
+            body.style.bacgroundcolor = "black";
+            theme.style.display = "none";
+            light.style.display = "block";
+            dark.style.display = "none";
+        }
+
+        function dark() {
+            body.style.bacgroundcolor = "black";
+            theme.style.display = "none";
+            light.style.display = "block";
+            dark.style.display = "none";
+        }
+
+        function light() {
+            body.style.bacgroundcolor = "white";
+            theme.style.display = "none";
+            light.style.display = "none";
+            dark.style.display = "dark";
+        }
+    </script>
+    <footer>CINEMAX &copy; 2026 | Enjoy your entertainment.</footer>
+</body>
+</html>

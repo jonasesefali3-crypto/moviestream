@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMAX - My List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="movie-page">
+    <header>
+        <h1>CINEMAX</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browser.html">Browse</a>
+            <a href="movie.html">My List</a>
+            <a href="about.html">About</a>
+            <a href="about.html#signup">Sign Up</a>
+        </nav>
+    </header>
+    <main class="content">
+        <h2>My List</h2>
+        <p>Your saved movies appear here. You can remove a movie at any time.</p>
+        <div class="cards" id="savedMovies"></div>
+    </main>
+    <footer>CINEMAX &copy; 2026 | Enjoy your entertainment.</footer>
+    <script>
+        let movies = [
+            { id: 1, title: "The Last Mission", genre: "Action", year: 2025, poster: "https://placehold.co/400x550/242936/ffffff?text=The+Last+Mission" },
+            { id: 2, title: "Extraction", genre: "Action", year: 2023, poster: "https://placehold.co/400x550/47352b/ffffff?text=Extraction" },
+            { id: 3, title: "The Equalizer", genre: "Action", year: 2024, poster: "https://placehold.co/400x550/202b35/ffffff?text=The+Equalizer" },
+            { id: 4, title: "John Wick", genre: "Action", year: 2023, poster: "https://placehold.co/400x550/352b38/ffffff?text=John+Wick" },
+            { id: 5, title: "Interstellar", genre: "Sci-Fi", year: 2014, poster: "https://placehold.co/400x550/202d3d/ffffff?text=Interstellar" },
+            { id: 6, title: "The Martian", genre: "Sci-Fi", year: 2015, poster: "https://placehold.co/400x550/49372c/ffffff?text=The+Martian" },
+            { id: 7, title: "Titanic", genre: "Romance", year: 1997, poster: "https://placehold.co/400x550/24394a/ffffff?text=Titanic" },
+            { id: 8, title: "The Notebook", genre: "Romance", year: 2004, poster: "https://placehold.co/400x550/473a32/ffffff?text=The+Notebook" },
+            { id: 9, title: "The Shawshank Redemption", genre: "Drama", year: 1994, poster: "https://placehold.co/400x550/453a31/ffffff?text=Shawshank" },
+            { id: 10, title: "The Pursuit of Happyness", genre: "Drama", year: 2006, poster: "https://placehold.co/400x550/354052/ffffff?text=Pursuit+of+Happyness" },
+            { id: 11, title: "Jumanji", genre: "Adventure", year: 2017, poster: "https://placehold.co/400x550/31503b/ffffff?text=Jumanji" },
+            { id: 12, title: "Jurassic World", genre: "Adventure", year: 2015, poster: "https://placehold.co/400x550/34432c/ffffff?text=Jurassic+World" }
+        ];
+
+        function displayList() {
+            let saved = JSON.parse(localStorage.getItem("cinemaxList")) || [];
+            let area = document.getElementById("savedMovies");
+            area.innerHTML = "";
+            for (let i = 0; i < saved.length; i++) {
+                for (let j = 0; j < movies.length; j++) {
+                    if (saved[i] === movies[j].id) {
+                        area.innerHTML += `<div class="card"><img src="${movies[j].poster}" alt="${movies[j].title} poster"><h3>${movies[j].title}</h3><p>${movies[j].genre} | ${movies[j].year}</p><button onclick="removeMovie(${movies[j].id})">Remove</button></div>`;
+                    }
+                }
+            }
+            if (area.innerHTML === "") {
+                area.innerHTML = "<p>Your list is empty. Go to Browse and add movies.</p>";
+            }
+        }
+
+        function removeMovie(id) {
+            let saved = JSON.parse(localStorage.getItem("cinemaxList")) || [];
+            let newList = [];
+            for (let i = 0; i < saved.length; i++) {
+                if (saved[i] !== id) {
+                    newList.push(saved[i]);
+                }
+            }
+            localStorage.setItem("cinemaxList", JSON.stringify(newList));
+            displayList();
+        }
+
+        displayList();
+    </script>
+</body>
+</html>
