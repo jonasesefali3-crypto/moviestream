@@ -16,6 +16,9 @@
             <a href="about.html">About</a>
             <a href="about.html#signup">Sign Up</a>
         </nav>
+<button id="darkb" onclick="darkMode()">🌙</button>
+<button id="lightb" onclick="lightMode()">🔆</button>
+
     </header>
     <main class="content">
         <h2>Browse Movies</h2>
@@ -73,6 +76,28 @@
                 alert("This movie is already saved.");
             }
         }
+    let body = document.body;
+    let light = document.getElementById('lightb');
+    let dark = document.getElementById('darkb');
+    let theme = document.getElementById('themeid');
+
+    function darkMode() {
+        body.style.backgroundColor = "black";
+        body.style.color = "white";
+
+        dark.style.display = "none";
+        theme.style.display = "none";
+        light.style.display = "block";
+    }
+
+    function lightMode() {
+        body.style.backgroundColor = "white";
+        body.style.color = "black";
+
+        light.style.display = "none";
+        dark.style.display = "block";
+    }
+
 
         showMovies();
     </script>

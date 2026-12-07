@@ -9,6 +9,7 @@
 <body class="home-page">
     <header>
         <h1>MOVIE<span style="color: darkblue;">STREAM</span></h1>
+    
         <nav>
             <a href="index.html">Home</a>
             <a href="browser.html">Browse</a>
@@ -16,15 +17,14 @@
             <a href="about.html">About</a>
             <a href="about.html#signup">Sign Up</a>
         </nav>
+<button id="darkb" onclick="darkMode()">🌙</button>
+<button id="lightb" onclick="lightMode()">🔆</button>
     </header>
     <main>
         <section class="welcome">
-            <h2>WELCOME TO CINEMAX</h2>
+            <h2>WELCOME TO movieStream</h2>
             <p>Enjoy movies, action, adventure and entertainment in one place. Find something interesting to watch today.</p>
             <a class="button" href="browser.html">Explore Movies</a>
-            <button id="themeid" onclick="themebtn()">theme</button>
-            <button id="darkb" onclick="darkmode()" style="display: ;">dark</button>
-            <button id="lightb" onclick="lightmode()" style="display:;">light</button>
         </section>
         <section class="section">
             <h2>Featured Movies</h2>
@@ -77,24 +77,28 @@
         </section>
     </main>
     <script>
-        let body = document.body;
-        let light = document.getElementById('lightb');
-        let dark = document.getElementById('darkb');
-        let theme = document.getElementById('themeid');
+    let body = document.body;
+    let light = document.getElementById('lightb');
+    let dark = document.getElementById('darkb');
+    let theme = document.getElementById('themeid');
 
+    function darkMode() {
+        body.style.backgroundColor = "black";
+        body.style.color = "white";
 
-        function darkMode() {
-            body.style.backgroundColor = "black";
-            body.style.color = "white";
-            light.style.display = "block";
-        }
+        dark.style.display = "none";
+        theme.style.display = "none";
+        light.style.display = "block";
+    }
 
-        function lightMode() {
-            body.style.backgroundColor = "white";
-            body.style.color = "black";
-            dark.style.display = "block";
-        }
-    </script>
+    function lightMode() {
+        body.style.backgroundColor = "white";
+        body.style.color = "black";
+
+        light.style.display = "none";
+        dark.style.display = "block";
+    }
+</script>
     <footer>MOVIE<span style="color:darkblue;">STREAM</span> &copy; 2026</footer>
 </body>
 </html>
